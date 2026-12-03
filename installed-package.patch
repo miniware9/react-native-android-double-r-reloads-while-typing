@@ -1,0 +1,13 @@
+diff --git a/ReactAndroid/src/main/java/com/facebook/react/devsupport/DoubleTapReloadRecognizer.kt b/ReactAndroid/src/main/java/com/facebook/react/devsupport/DoubleTapReloadRecognizer.kt
+index d283aea..b0f7f35 100644
+--- a/ReactAndroid/src/main/java/com/facebook/react/devsupport/DoubleTapReloadRecognizer.kt
++++ b/ReactAndroid/src/main/java/com/facebook/react/devsupport/DoubleTapReloadRecognizer.kt
+@@ -22,7 +22,7 @@ public class DoubleTapReloadRecognizer {
+   private var doRefresh = false
+ 
+   public fun didDoubleTapR(keyCode: Int, view: View?): Boolean {
+-    if (keyCode == KeyEvent.KEYCODE_R && view !is EditText) {
++    if (keyCode == KeyEvent.KEYCODE_R && view !is EditText && view?.onCheckIsTextEditor() != true) {
+       if (doRefresh) {
+         doRefresh = false
+         return true
